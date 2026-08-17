@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>A Little Game ❤️</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+
+            margin: 0;
+
+            min-height: 100vh;
+
+            font-family: Arial, sans-serif;
+
+            color: white;
+
+            background:
+                radial-gradient(
+                    circle at top left,
+                    #551636,
+                    #160914 45%,
+                    #050509
+                );
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 30px;
+        }
+
+
+        .container {
+
+            width: min(900px, 95%);
+
+            text-align: center;
+
+            padding: 60px 40px;
+
+            border-radius: 30px;
+
+            background: rgba(255,255,255,0.06);
+
+            border: 1px solid rgba(255,255,255,0.12);
+
+            box-shadow:
+                0 25px 80px rgba(0,0,0,0.5);
+
+            backdrop-filter: blur(15px);
+        }
+
+
+        .emoji {
+
+            font-size: 70px;
+
+            margin-bottom: 20px;
+
+            animation: float 2.5s ease-in-out infinite;
+        }
+
+
+        .label {
+
+            color: #ff4b91;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            letter-spacing: 3px;
+
+            margin-bottom: 15px;
+        }
+
+
+        h1 {
+
+            margin: 0;
+
+            font-size: clamp(38px, 6vw, 65px);
+
+            line-height: 1.1;
+        }
+
+
+        h1 span {
+
+            color: #ff4b91;
+        }
+
+
+        .subtitle {
+
+            color: #aaa;
+
+            font-size: 18px;
+
+            line-height: 1.7;
+
+            max-width: 650px;
+
+            margin: 25px auto 45px;
+        }
+
+
+        .question {
+
+            font-size: 25px;
+
+            font-weight: bold;
+
+            margin-bottom: 30px;
+        }
+
+
+        .options {
+
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 18px;
+
+            max-width: 650px;
+
+            margin: auto;
+        }
+
+
+        .option {
+
+            padding: 22px;
+
+            min-height: 75px;
+
+            border-radius: 18px;
+
+            border: 1px solid rgba(255,255,255,0.15);
+
+            background: rgba(255,255,255,0.06);
+
+            color: white;
+
+            font-size: 17px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        .option:hover {
+
+            transform: translateY(-5px);
+
+            border-color: #ff4b91;
+
+            background: rgba(255,75,145,0.15);
+
+            box-shadow:
+                0 10px 30px rgba(255,75,145,0.15);
+        }
+
+
+        .option.correct {
+
+            border-color: #ff4b91;
+
+            background: rgba(255,75,145,0.18);
+
+            box-shadow:
+                0 0 25px rgba(255,75,145,0.25);
+        }
+
+
+        .message {
+
+            min-height: 30px;
+
+            margin-top: 28px;
+
+            color: #ff7fb1;
+
+            font-weight: bold;
+
+            font-size: 17px;
+        }
+
+
+        .continue {
+
+            display: inline-block;
+
+            margin-top: 30px;
+
+            padding: 17px 35px;
+
+            border-radius: 15px;
+
+            text-decoration: none;
+
+            color: white;
+
+            font-weight: bold;
+
+            font-size: 16px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff3f88,
+                    #a82cff
+                );
+
+            border: none;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 10px 30px rgba(255,63,136,0.25);
+
+            transition: 0.3s;
+        }
+
+
+        .continue:hover {
+
+            transform: translateY(-3px);
+
+            box-shadow:
+                0 15px 40px rgba(255,63,136,0.4);
+        }
+
+
+        .hidden {
+
+            display: none !important;
+        }
+
+
+        @keyframes float {
+
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+
+        @media(max-width: 600px) {
+
+            body {
+                padding: 15px;
+            }
+
+            .container {
+                padding: 40px 20px;
+            }
+
+            .options {
+                grid-template-columns: 1fr;
+            }
+
+            .question {
+                font-size: 21px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="container">
+
+
+    <div class="emoji">
+        💕
+    </div>
+
+
+    <div class="label">
+        STEP 03 • A LITTLE GAME
+    </div>
+
+
+    <h1>
+
+        Let's see how well
+        <span>you know us.</span>
+
+    </h1>
+
+
+    <p class="subtitle">
+
+        Okay Mini... memories ke baad
+        ek chhota sa game toh banta hai. 😌
+
+        <br>
+
+        Let's see if you remember
+        the little things. ❤️
+
+    </p>
+
+
+    <div class="question">
+
+        Which one describes our little world best? 💗
+
+    </div>
+
+
+    <div class="options">
+
+
+        <button
+            type="button"
+            class="option"
+            onclick="wrongAnswer(this)"
+        >
+
+            🌧️ Just another story
+
+        </button>
+
+
+        <button
+            type="button"
+            class="option"
+            onclick="correctAnswer(this)"
+        >
+
+            💕 Two people,
+            one beautiful story
+
+        </button>
+
+
+        <button
+            type="button"
+            class="option"
+            onclick="wrongAnswer(this)"
+        >
+
+            🌎 A normal friendship
+
+        </button>
+
+
+        <button
+            type="button"
+            class="option"
+            onclick="wrongAnswer(this)"
+        >
+
+            😴 Nothing special
+
+        </button>
+
+
+    </div>
+
+
+    <div
+        id="message"
+        class="message"
+    ></div>
+
+
+    <!-- DIRECT FLASK NAVIGATION -->
+
+    <form
+        id="continueForm"
+        action="/letter"
+        method="GET"
+        class="hidden"
+    >
+
+        <button
+            type="submit"
+            class="continue"
+        >
+
+            You got it ❤️ Continue →
+
+        </button>
+
+    </form>
+
+
+</div>
+
+
+<script>
+
+
+function correctAnswer(button) {
+
+    const message =
+        document.getElementById("message");
+
+    const form =
+        document.getElementById("continueForm");
+
+
+    document
+        .querySelectorAll(".option")
+        .forEach(function(option) {
+
+            option.classList.remove("correct");
+
+        });
+
+
+    button.classList.add("correct");
+
+
+    message.innerHTML =
+        "Hehe... I knew you'd know that. ❤️✨";
+
+
+    form.classList.remove("hidden");
+
+}
+
+
+function wrongAnswer(button) {
+
+    const message =
+        document.getElementById("message");
+
+    const form =
+        document.getElementById("continueForm");
+
+
+    form.classList.add("hidden");
+
+
+    document
+        .querySelectorAll(".option")
+        .forEach(function(option) {
+
+            option.classList.remove("correct");
+
+        });
+
+
+    message.innerHTML =
+        "Nope 😭 Try again... you know us better than that. ❤️";
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

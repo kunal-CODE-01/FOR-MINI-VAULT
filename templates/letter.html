@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>A Letter For You ❤️</title>
+
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+
+        body {
+
+            margin: 0;
+
+            min-height: 100vh;
+
+            font-family: Georgia, serif;
+
+            color: white;
+
+            background:
+                radial-gradient(
+                    circle at top left,
+                    #551636,
+                    #180914 45%,
+                    #050509
+                );
+
+            padding: 40px 20px;
+        }
+
+
+        .page {
+
+            width: min(900px, 95%);
+
+            margin: auto;
+        }
+
+
+        .letter {
+
+            padding: 60px;
+
+            border-radius: 30px;
+
+            background:
+                rgba(255,255,255,0.06);
+
+            border:
+                1px solid rgba(255,255,255,0.12);
+
+            box-shadow:
+                0 25px 80px rgba(0,0,0,0.5);
+
+            backdrop-filter: blur(15px);
+        }
+
+
+        .label {
+
+            text-align: center;
+
+            color: #ff4b91;
+
+            font-family: Arial, sans-serif;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            letter-spacing: 3px;
+
+            margin-bottom: 25px;
+        }
+
+
+        h1 {
+
+            text-align: center;
+
+            font-family: Arial, sans-serif;
+
+            font-size: clamp(40px, 6vw, 65px);
+
+            margin: 0 0 45px;
+        }
+
+
+        h1 span {
+
+            color: #ff4b91;
+        }
+
+
+        .letter p {
+
+            font-size: 20px;
+
+            line-height: 2;
+
+            color: #ddd;
+
+            margin: 0 0 30px;
+        }
+
+
+        .highlight {
+
+            color: #ff70a8;
+
+            font-weight: bold;
+        }
+
+
+        .quote {
+
+            margin: 40px 0;
+
+            padding: 25px;
+
+            border-radius: 20px;
+
+            text-align: center;
+
+            background:
+                rgba(255,75,145,0.08);
+
+            border:
+                1px solid rgba(255,75,145,0.25);
+
+            color: #eee;
+
+            font-size: 19px;
+
+            line-height: 1.7;
+        }
+
+
+        /* =====================================
+           QUESTION AREA
+        ===================================== */
+
+
+        .questions {
+
+            margin-top: 60px;
+
+            padding: 35px;
+
+            border-radius: 25px;
+
+            background:
+                rgba(255,255,255,0.05);
+
+            border:
+                1px solid rgba(255,255,255,0.12);
+
+            font-family: Arial, sans-serif;
+        }
+
+
+        .question-box {
+
+            margin-bottom: 40px;
+        }
+
+
+        .question-box:last-child {
+
+            margin-bottom: 0;
+        }
+
+
+        .question-title {
+
+            font-size: 22px;
+
+            font-weight: bold;
+
+            margin-bottom: 20px;
+
+            color: white;
+        }
+
+
+        .question-options {
+
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 15px;
+        }
+
+
+        .answer {
+
+            padding: 18px;
+
+            border-radius: 15px;
+
+            border:
+                1px solid rgba(255,255,255,0.15);
+
+            background:
+                rgba(255,255,255,0.06);
+
+            color: white;
+
+            font-size: 16px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        .answer:hover {
+
+            border-color: #ff4b91;
+
+            background:
+                rgba(255,75,145,0.12);
+
+            transform: translateY(-3px);
+        }
+
+
+        .answer.selected {
+
+            border-color: #ff4b91;
+
+            background:
+                rgba(255,75,145,0.2);
+
+            box-shadow:
+                0 0 20px rgba(255,75,145,0.2);
+        }
+
+
+        .answer.wrong {
+
+            border-color: #ff5555;
+
+            background:
+                rgba(255,50,50,0.12);
+        }
+
+
+        .answer.correct {
+
+            border-color: #ff4b91;
+
+            background:
+                rgba(255,75,145,0.22);
+        }
+
+
+        .question-message {
+
+            text-align: center;
+
+            min-height: 30px;
+
+            margin-top: 25px;
+
+            color: #ff7fb1;
+
+            font-weight: bold;
+
+            font-family: Arial, sans-serif;
+        }
+
+
+        /* =====================================
+           FINAL SURPRISE
+        ===================================== */
+
+
+        .final-surprise {
+
+            margin-top: 60px;
+
+            padding: 50px 35px;
+
+            border-radius: 25px;
+
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(255,63,136,0.13),
+                    rgba(168,44,255,0.13)
+                );
+
+            border:
+                1px solid rgba(255,75,145,0.3);
+
+            animation: appear 0.8s ease;
+        }
+
+
+        .final-surprise .heart {
+
+            font-size: 75px;
+
+            animation: heartbeat 1.3s infinite;
+        }
+
+
+        .final-surprise h2 {
+
+            font-family: Arial, sans-serif;
+
+            font-size: 40px;
+
+            margin: 20px 0;
+
+        }
+
+
+        .final-surprise h2 span {
+
+            color: #ff4b91;
+        }
+
+
+        .final-surprise p {
+
+            max-width: 650px;
+
+            margin: 20px auto;
+
+            color: #ddd;
+
+            font-family: Arial, sans-serif;
+
+            font-size: 18px;
+
+            line-height: 1.8;
+        }
+
+
+        .final-note {
+
+            margin-top: 30px;
+
+            font-size: 22px;
+
+            color: #ff7fb1;
+
+            font-weight: bold;
+
+        }
+
+
+        .restart {
+
+            display: inline-block;
+
+            margin-top: 30px;
+
+            padding: 15px 30px;
+
+            border-radius: 15px;
+
+            text-decoration: none;
+
+            color: white;
+
+            font-family: Arial, sans-serif;
+
+            font-weight: bold;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff3f88,
+                    #a82cff
+                );
+
+            transition: 0.3s;
+        }
+
+
+        .restart:hover {
+
+            transform: translateY(-3px);
+        }
+
+
+        .hidden {
+
+            display: none !important;
+        }
+
+
+        @keyframes heartbeat {
+
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.15);
+            }
+        }
+
+
+        @keyframes appear {
+
+            from {
+
+                opacity: 0;
+
+                transform: translateY(30px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform: translateY(0);
+            }
+        }
+
+
+        @media(max-width: 650px) {
+
+            .letter {
+
+                padding: 35px 20px;
+            }
+
+
+            .letter p {
+
+                font-size: 17px;
+            }
+
+
+            .questions {
+
+                padding: 25px 15px;
+            }
+
+
+            .question-options {
+
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<div class="page">
+
+
+<div class="letter">
+
+
+    <div class="label">
+
+        STEP 04 • A LETTER FOR YOU ❤️
+
+    </div>
+
+
+    <h1>
+
+        A little letter
+        <span>for you.</span>
+
+    </h1>
+
+
+    <p>
+
+        Dear Mini,
+
+    </p>
+
+
+    <p>
+
+        If you have reached this page,
+        then congratulations...
+        you made it through our little
+        memories and our tiny game. ❤️
+
+    </p>
+
+
+    <p>
+
+        But there is one thing I wanted
+        to ask you before I give you
+        the <span class="highlight">
+        last surprise.</span>
+
+    </p>
+
+
+    <p>
+
+        Because honestly...
+        sometimes I know I annoy you,
+        sometimes I say stupid things,
+        and sometimes I probably make
+        you a little angry. 🥺
+
+    </p>
+
+
+    <div class="quote">
+
+        "Some people enter our lives quietly...
+        and somehow become the most beautiful
+        part of them." ❤️
+
+    </div>
+
+
+    <!-- =================================
+         QUESTIONS
+    ================================= -->
+
+
+    <div
+        id="questions"
+        class="questions"
+    >
+
+
+        <!-- QUESTION 1 -->
+
+        <div class="question-box">
+
+
+            <div class="question-title">
+
+                1. Mini, abhi tum mujhse
+                kitna gussa ho? 😭❤️
+
+            </div>
+
+
+            <div class="question-options">
+
+
+                <button
+                    type="button"
+                    class="answer"
+                    onclick="angerWrong(this)"
+                >
+
+                    😤 Bohot zyada
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="answer"
+                    onclick="angerWrong(this)"
+                >
+
+                    😒 Thoda zyada
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="answer"
+                    onclick="angerCorrect(this)"
+                >
+
+                    🥺 Thoda sa... but okay
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="answer"
+                    onclick="angerWrong(this)"
+                >
+
+                    😡 Bilkul maaf nahi kiya
+
+                </button>
+
+
+            </div>
+
+
+            <div
+                id="angerMessage"
+                class="question-message"
+            ></div>
+
+
+        </div>
+
+
+
+        <!-- QUESTION 2 -->
+
+        <div
+            id="loveQuestion"
+            class="question-box hidden"
+        >
+
+
+            <div class="question-title">
+
+                2. Ek important question...
+                <br>
+                Do you still love me? 🥺❤️
+
+            </div>
+
+
+            <div class="question-options">
+
+
+                <button
+                    type="button"
+                    class="answer"
+                    onclick="loveCorrect(this)"
+                >
+
+                    ❤️ YES, of course
+
+                </button>
+
+
+                <button
+                    type="button"
+                    class="answer"
+                    onclick="loveWrong(this)"
+                >
+
+                    💔 NO
+
+                </button>
+
+
+            </div>
+
+
+            <div
+                id="loveMessage"
+                class="question-message"
+            ></div>
+
+
+        </div>
+
+
+    </div>
+
+
+
+    <!-- =================================
+         FINAL SURPRISE
+    ================================= -->
+
+
+    <div
+        id="finalSurprise"
+        class="final-surprise hidden"
+    >
+
+
+        <div class="heart">
+            💖
+        </div>
+
+
+        <h2>
+
+            You found the
+            <span>last surprise.</span>
+
+        </h2>
+
+
+        <p>
+
+            Maybe I don't always say
+            everything perfectly...
+
+            <br><br>
+
+            Maybe sometimes I irritate you,
+            annoy you, or make you angry.
+
+            <br><br>
+
+            But one thing I hope you never
+            forget is that you are genuinely
+            special to me.
+
+        </p>
+
+
+        <p>
+
+            From the little conversations
+            to the random laughs,
+            from the silly moments to the
+            memories that I never want to forget...
+
+            somehow they all became
+            my favourite parts of my days. ❤️
+
+        </p>
+
+
+        <p>
+
+            I don't need a perfect story.
+
+            I just want something real.
+
+            Something that makes us smile,
+            something that makes ordinary
+            days feel a little more beautiful.
+
+        </p>
+
+
+        <div class="quote">
+
+            And if I could keep one thing
+            from everything we've shared...
+
+            <br>
+
+            it would simply be
+            <strong>you. ❤️</strong>
+
+        </div>
+
+
+        <div class="final-note">
+
+            Always yours,
+            <br>
+            Someone who cares about you ❤️
+
+        </div>
+
+
+        <a
+            href="/reset"
+            class="restart"
+        >
+
+            Start Again ❤️
+
+        </a>
+
+
+    </div>
+
+
+</div>
+
+
+</div>
+
+
+
+<script>
+
+
+/* =========================================
+   QUESTION 1
+========================================= */
+
+
+function angerCorrect(button) {
+
+    const message =
+        document.getElementById("angerMessage");
+
+    const loveQuestion =
+        document.getElementById("loveQuestion");
+
+
+    document
+        .querySelectorAll(".question-box:first-child .answer")
+        .forEach(function(option) {
+
+            option.classList.remove("selected");
+
+        });
+
+
+    button.classList.add("selected");
+
+
+    message.innerHTML =
+        "Hmm... mujhe pata tha tum itni der tak gussa nahi reh sakti. 🥺❤️";
+
+
+    loveQuestion.classList.remove("hidden");
+
+
+    setTimeout(function() {
+
+        loveQuestion.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    }, 300);
+
+}
+
+
+
+/* WRONG ANGER ANSWER */
+
+
+function angerWrong(button) {
+
+    const message =
+        document.getElementById("angerMessage");
+
+
+    document
+        .querySelectorAll(".question-box:first-child .answer")
+        .forEach(function(option) {
+
+            option.classList.remove("selected");
+
+        });
+
+
+    button.classList.add("wrong");
+
+
+    message.innerHTML =
+        "Nope 😭 Thoda aur socho... sach batao na ❤️";
+
+}
+
+
+
+/* =========================================
+   QUESTION 2
+========================================= */
+
+
+function loveCorrect(button) {
+
+    const message =
+        document.getElementById("loveMessage");
+
+    const final =
+        document.getElementById("finalSurprise");
+
+
+    document
+        .querySelectorAll("#loveQuestion .answer")
+        .forEach(function(option) {
+
+            option.classList.remove("selected");
+
+        });
+
+
+    button.classList.add("correct");
+
+
+    message.innerHTML =
+        "I knew it... ❤️🥺";
+
+
+    setTimeout(function() {
+
+        final.classList.remove("hidden");
+
+
+        setTimeout(function() {
+
+            final.scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        }, 200);
+
+    }, 700);
+
+}
+
+
+
+/* WRONG LOVE ANSWER */
+
+
+function loveWrong(button) {
+
+    const message =
+        document.getElementById("loveMessage");
+
+
+    document
+        .querySelectorAll("#loveQuestion .answer")
+        .forEach(function(option) {
+
+            option.classList.remove("selected");
+
+        });
+
+
+    button.classList.add("wrong");
+
+
+    message.innerHTML =
+        "Excuse me?! 😭 Try again... I know the real answer. ❤️";
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>

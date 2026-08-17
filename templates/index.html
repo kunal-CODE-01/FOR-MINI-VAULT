@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FOR MINI ❤️</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-family: Arial, sans-serif;
+
+            color: white;
+
+            background:
+                radial-gradient(
+                    circle at top left,
+                    #4b1630,
+                    #120914 45%,
+                    #050509
+                );
+        }
+
+        .card {
+            width: min(500px, 90%);
+
+            padding: 50px 35px;
+
+            text-align: center;
+
+            border-radius: 30px;
+
+            background: rgba(255, 255, 255, 0.07);
+
+            border: 1px solid rgba(255, 255, 255, 0.15);
+
+            box-shadow:
+                0 30px 100px rgba(0, 0, 0, 0.5);
+
+            backdrop-filter: blur(20px);
+        }
+
+        .lock {
+            font-size: 70px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 46px;
+            margin: 10px 0 20px;
+        }
+
+        h1 span {
+            color: #ff4b91;
+        }
+
+        p {
+            color: #bdb7c0;
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        label {
+            display: block;
+            margin-top: 30px;
+            margin-bottom: 10px;
+
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+
+            padding: 16px;
+
+            border-radius: 15px;
+
+            border: 1px solid #ff4b91;
+
+            outline: none;
+
+            background: #0e0b11;
+
+            color: white;
+
+            font-size: 17px;
+
+            text-align: center;
+        }
+
+        button {
+            width: 100%;
+
+            margin-top: 18px;
+
+            padding: 16px;
+
+            border: none;
+
+            border-radius: 15px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff3f88,
+                    #a82cff
+                );
+
+            color: white;
+
+            font-size: 16px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+        }
+
+        .hint {
+            margin-top: 25px;
+
+            color: #77717b;
+
+            font-size: 13px;
+        }
+
+        .error {
+            color: #ff709f;
+            margin-top: 15px;
+        }
+    </style>
+
+</head>
+
+
+<body>
+
+    <div class="card">
+
+        <div class="lock">
+            🔐
+        </div>
+
+        <h1>
+            A Little
+            <span>Secret...</span>
+        </h1>
+
+        <p>
+            Someone very special is trying
+            to enter this little world.
+            <br>
+            But before I let her in,
+            I need to know who she is. ❤️
+        </p>
+
+
+        <form action="/unlock" method="POST">
+
+            <label>
+                Who is my love? ❤️
+            </label>
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Enter her name..."
+                autocomplete="off"
+                required
+            >
+
+            <button type="submit">
+                Unlock My World ❤️
+            </button>
+
+        </form>
+
+
+        {% if error %}
+
+        <div class="error">
+            {{ error }}
+        </div>
+
+        {% endif %}
+
+
+        <div class="hint">
+            Hint: She has a very cute nickname... 👀
+        </div>
+
+    </div>
+
+</body>
+
+</html>

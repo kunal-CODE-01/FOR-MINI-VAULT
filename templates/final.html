@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>One Last Surprise ❤️</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+
+            margin: 0;
+
+            min-height: 100vh;
+
+            font-family: Arial, sans-serif;
+
+            color: white;
+
+            overflow-x: hidden;
+
+            background:
+                radial-gradient(
+                    circle at 20% 10%,
+                    #65183e,
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at 80% 80%,
+                    #34105a,
+                    transparent 35%
+                ),
+                #080509;
+
+        }
+
+
+        /* Floating hearts */
+
+        .hearts {
+
+            position: fixed;
+
+            inset: 0;
+
+            pointer-events: none;
+
+            overflow: hidden;
+
+            z-index: 1;
+
+        }
+
+
+        .heart {
+
+            position: absolute;
+
+            bottom: -60px;
+
+            font-size: 25px;
+
+            opacity: .7;
+
+            animation: floatUp linear infinite;
+
+        }
+
+
+        .heart:nth-child(1) {
+            left: 10%;
+            animation-duration: 8s;
+            animation-delay: 1s;
+        }
+
+        .heart:nth-child(2) {
+            left: 25%;
+            animation-duration: 11s;
+            animation-delay: 3s;
+        }
+
+        .heart:nth-child(3) {
+            left: 42%;
+            animation-duration: 9s;
+            animation-delay: 0s;
+        }
+
+        .heart:nth-child(4) {
+            left: 60%;
+            animation-duration: 12s;
+            animation-delay: 4s;
+        }
+
+        .heart:nth-child(5) {
+            left: 78%;
+            animation-duration: 10s;
+            animation-delay: 2s;
+        }
+
+        .heart:nth-child(6) {
+            left: 90%;
+            animation-duration: 13s;
+            animation-delay: 5s;
+        }
+
+
+        @keyframes floatUp {
+
+            0% {
+                transform:
+                    translateY(0)
+                    scale(.7)
+                    rotate(0deg);
+
+                opacity: 0;
+            }
+
+            15% {
+                opacity: .8;
+            }
+
+            100% {
+                transform:
+                    translateY(-115vh)
+                    scale(1.3)
+                    rotate(25deg);
+
+                opacity: 0;
+            }
+
+        }
+
+
+        /* Main */
+
+        .page {
+
+            position: relative;
+
+            z-index: 2;
+
+            width: min(900px, 92%);
+
+            margin: auto;
+
+            padding: 70px 0 100px;
+
+            text-align: center;
+
+        }
+
+
+        .label {
+
+            color: #ff4b91;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            letter-spacing: 4px;
+
+            margin-bottom: 25px;
+
+        }
+
+
+        .lock {
+
+            font-size: 70px;
+
+            margin-bottom: 20px;
+
+            animation: pulse 2s infinite;
+
+        }
+
+
+        @keyframes pulse {
+
+            0%, 100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.12);
+            }
+
+        }
+
+
+        h1 {
+
+            margin: 0;
+
+            font-size: clamp(42px, 7vw, 75px);
+
+            line-height: 1.1;
+
+        }
+
+
+        h1 span {
+
+            color: #ff4b91;
+
+        }
+
+
+        .subtitle {
+
+            max-width: 650px;
+
+            margin: 25px auto 50px;
+
+            color: #bcb2bb;
+
+            font-size: 18px;
+
+            line-height: 1.8;
+
+        }
+
+
+        /* Photo */
+
+        .photo-container {
+
+            width: min(520px, 90%);
+
+            margin: auto;
+
+            padding: 10px;
+
+            border-radius: 30px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff4b91,
+                    #a52cff
+                );
+
+            box-shadow:
+                0 30px 100px
+                rgba(255,60,140,.25);
+
+        }
+
+
+        .photo-container img {
+
+            display: block;
+
+            width: 100%;
+
+            height: 500px;
+
+            object-fit: cover;
+
+            border-radius: 22px;
+
+        }
+
+
+        /* Message */
+
+        .message-card {
+
+            margin-top: 55px;
+
+            padding: 40px;
+
+            border-radius: 28px;
+
+            background:
+                rgba(255,255,255,.06);
+
+            border:
+                1px solid
+                rgba(255,255,255,.12);
+
+            backdrop-filter: blur(15px);
+
+            box-shadow:
+                0 30px 80px
+                rgba(0,0,0,.4);
+
+        }
+
+
+        .message-card h2 {
+
+            margin-top: 0;
+
+            font-family: Georgia, serif;
+
+            font-size: 35px;
+
+            color: #ff75aa;
+
+        }
+
+
+        .message-card p {
+
+            color: #d1c8cf;
+
+            font-size: 18px;
+
+            line-height: 2;
+
+            margin: 22px 0;
+
+        }
+
+
+        .big-love {
+
+            margin-top: 35px;
+
+            font-family: Georgia, serif;
+
+            font-size: clamp(45px, 8vw, 80px);
+
+            font-weight: bold;
+
+            color: #ff4b91;
+
+            text-shadow:
+                0 0 30px
+                rgba(255,75,145,.35);
+
+        }
+
+
+        .small-text {
+
+            margin-top: 10px;
+
+            color: #999;
+
+            font-size: 14px;
+
+        }
+
+
+        /* Ending */
+
+        .ending {
+
+            margin-top: 60px;
+
+            padding: 35px;
+
+            border-radius: 25px;
+
+            background:
+                rgba(255,75,145,.08);
+
+            border:
+                1px solid
+                rgba(255,75,145,.18);
+
+        }
+
+
+        .ending p {
+
+            margin: 0;
+
+            color: #ddd;
+
+            font-size: 19px;
+
+            line-height: 1.8;
+
+        }
+
+
+        .forever {
+
+            margin-top: 15px;
+
+            color: #ff6ca7;
+
+            font-family: Georgia, serif;
+
+            font-size: 28px;
+
+        }
+
+
+        /* Button */
+
+        .restart {
+
+            display: inline-block;
+
+            margin-top: 40px;
+
+            padding: 16px 30px;
+
+            border-radius: 15px;
+
+            color: white;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff3f88,
+                    #a82cff
+                );
+
+            transition: .3s;
+
+        }
+
+
+        .restart:hover {
+
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 15px 35px
+                rgba(255,63,136,.3);
+
+        }
+
+
+        @media(max-width:600px) {
+
+            .page {
+                padding-top: 45px;
+            }
+
+            .message-card {
+                padding: 25px 20px;
+            }
+
+            .photo-container img {
+                height: 400px;
+            }
+
+            .message-card p {
+                font-size: 16px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- Floating hearts -->
+
+<div class="hearts">
+
+    <div class="heart">❤️</div>
+    <div class="heart">💗</div>
+    <div class="heart">💕</div>
+    <div class="heart">❤️</div>
+    <div class="heart">💖</div>
+    <div class="heart">💗</div>
+
+</div>
+
+
+
+<main class="page">
+
+
+    <div class="label">
+        FINAL STEP • JUST FOR YOU
+    </div>
+
+
+    <div class="lock">
+        🔓
+    </div>
+
+
+    <h1>
+
+        You found the
+
+        <span>
+            last surprise.
+        </span>
+
+    </h1>
+
+
+    <p class="subtitle">
+
+        And if you've reached this page...
+
+        it means you passed every little
+        question I made for you. 🥺❤️
+
+        <br>
+
+        So this one is just from my heart.
+
+    </p>
+
+
+
+    <!-- PHOTO -->
+
+    <div class="photo-container">
+
+        <img
+            src="{{ url_for('static', filename='images/love3.jpg') }}"
+            alt="Our special memory"
+        >
+
+    </div>
+
+
+
+    <!-- MESSAGE -->
+
+    <section class="message-card">
+
+
+        <h2>
+            Dear Mini... ❤️
+        </h2>
+
+
+        <p>
+
+            I don't know if a website can really
+            explain everything someone means to you...
+
+            but I wanted to try.
+
+        </p>
+
+
+        <p>
+
+            You are one of those people who somehow
+            make ordinary moments feel special.
+
+            The conversations, the laughs, the little
+            arguments, the memories...
+
+            I wouldn't trade them for anything.
+
+        </p>
+
+
+        <p>
+
+            And yes...
+
+            sometimes I might annoy you. 😭
+
+            Sometimes you might get angry with me.
+
+            But even then, one thing doesn't change:
+
+        </p>
+
+
+        <div class="big-love">
+
+            I LOVE YOU ❤️
+
+        </div>
+
+
+        <div class="small-text">
+
+            More than this little website
+            could ever explain.
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ENDING -->
+
+    <section class="ending">
+
+        <p>
+
+            If life gives us a thousand ordinary days,
+
+            I hope I get to spend as many of them
+            as possible making you smile. ❤️
+
+        </p>
+
+
+        <div class="forever">
+
+            Here's to our little world. 💗
+
+        </div>
+
+    </section>
+
+
+
+    <a
+        href="/"
+        class="restart"
+    >
+
+        ❤️ Start Again
+
+    </a>
+
+
+</main>
+
+
+
+</body>
+
+</html>

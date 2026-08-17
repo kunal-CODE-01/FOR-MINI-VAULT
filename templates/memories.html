@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color"
+          content="#08070c">
+
+    <title>Our Little World ❤️</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+
+            margin: 0;
+
+            min-height: 100vh;
+
+            font-family:
+                Arial,
+                sans-serif;
+
+            color: white;
+
+            background:
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(255, 50, 130, 0.22),
+                    transparent 35%
+                ),
+                radial-gradient(
+                    circle at 90% 90%,
+                    rgba(150, 40, 255, 0.18),
+                    transparent 35%
+                ),
+                #08070c;
+
+            overflow-x: hidden;
+        }
+
+
+        /* PAGE */
+
+        .page {
+
+            width: min(1150px, 92%);
+
+            margin: auto;
+
+            padding: 65px 0 90px;
+
+            text-align: center;
+        }
+
+
+        /* LABEL */
+
+        .label {
+
+            display: inline-block;
+
+            color: #ff4b91;
+
+            letter-spacing: 3px;
+
+            font-size: 13px;
+
+            font-weight: bold;
+
+            margin-bottom: 22px;
+
+            padding: 9px 18px;
+
+            border-radius: 50px;
+
+            border:
+                1px solid
+                rgba(255, 75, 145, 0.25);
+
+            background:
+                rgba(255, 75, 145, 0.07);
+        }
+
+
+        /* HEADING */
+
+        h1 {
+
+            font-size:
+                clamp(40px, 6vw, 68px);
+
+            line-height: 1.1;
+
+            margin: 0;
+
+            font-weight: 700;
+        }
+
+
+        h1 span {
+
+            color: #ff4b91;
+        }
+
+
+        /* INTRO */
+
+        .intro {
+
+            max-width: 680px;
+
+            margin: 25px auto 55px;
+
+            color: #aaa;
+
+            line-height: 1.8;
+
+            font-size: 17px;
+        }
+
+
+        /* MEMORY GRID */
+
+        .memory-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 27px;
+
+            text-align: left;
+        }
+
+
+        /* MEMORY CARD */
+
+        .memory {
+
+            overflow: hidden;
+
+            border-radius: 25px;
+
+            background:
+                rgba(255, 255, 255, 0.055);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.12);
+
+            box-shadow:
+                0 20px 70px
+                rgba(0, 0, 0, 0.4);
+
+            transition:
+                transform 0.35s ease,
+                border-color 0.35s ease,
+                box-shadow 0.35s ease;
+
+            animation:
+                cardAppear 0.8s ease both;
+        }
+
+
+        .memory:nth-child(2) {
+
+            animation-delay: 0.15s;
+        }
+
+
+        .memory:nth-child(3) {
+
+            animation-delay: 0.3s;
+        }
+
+
+        .memory:hover {
+
+            transform:
+                translateY(-10px);
+
+            border-color:
+                rgba(255, 75, 145, 0.45);
+
+            box-shadow:
+                0 30px 80px
+                rgba(255, 40, 130, 0.16);
+        }
+
+
+        /* IMAGE */
+
+        .memory-image {
+
+            position: relative;
+
+            overflow: hidden;
+        }
+
+
+        .memory img {
+
+            width: 100%;
+
+            height: 340px;
+
+            object-fit: cover;
+
+            display: block;
+
+            transition:
+                transform 0.5s ease;
+        }
+
+
+        .memory:hover img {
+
+            transform:
+                scale(1.05);
+        }
+
+
+        .memory-image::after {
+
+            content: "";
+
+            position: absolute;
+
+            inset: 0;
+
+            background:
+                linear-gradient(
+                    to bottom,
+                    transparent 60%,
+                    rgba(0, 0, 0, 0.3)
+                );
+
+            pointer-events: none;
+        }
+
+
+        /* CARD CONTENT */
+
+        .memory-content {
+
+            padding: 25px;
+        }
+
+
+        .memory-content small {
+
+            color: #ff4b91;
+
+            letter-spacing: 2.5px;
+
+            font-size: 12px;
+
+            font-weight: bold;
+        }
+
+
+        .memory-content h2 {
+
+            margin:
+                12px 0 13px;
+
+            font-size: 24px;
+        }
+
+
+        .memory-content p {
+
+            margin: 0;
+
+            color: #aaa;
+
+            line-height: 1.75;
+
+            font-size: 15px;
+        }
+
+
+        /* MEMORY NOTE */
+
+        .memory-note {
+
+            max-width: 650px;
+
+            margin:
+                55px auto 0;
+
+            padding: 22px 25px;
+
+            border-radius: 18px;
+
+            background:
+                rgba(255, 255, 255, 0.035);
+
+            border:
+                1px solid
+                rgba(255, 255, 255, 0.08);
+
+            color: #aaa;
+
+            line-height: 1.7;
+        }
+
+
+        .memory-note strong {
+
+            color: #ff4b91;
+        }
+
+
+        /* CONTINUE BUTTON */
+
+        .continue {
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 12px;
+
+            margin-top: 45px;
+
+            padding:
+                17px 34px;
+
+            border-radius: 15px;
+
+            text-decoration: none;
+
+            color: white;
+
+            font-weight: bold;
+
+            font-size: 16px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ff3f88,
+                    #a82cff
+                );
+
+            box-shadow:
+                0 12px 35px
+                rgba(255, 50, 140, 0.22);
+
+            transition:
+                transform 0.25s ease,
+                box-shadow 0.25s ease;
+        }
+
+
+        .continue:hover {
+
+            transform:
+                translateY(-4px);
+
+            box-shadow:
+                0 18px 45px
+                rgba(255, 50, 140, 0.35);
+        }
+
+
+        /* ANIMATION */
+
+        @keyframes cardAppear {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translateY(25px);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translateY(0);
+            }
+        }
+
+
+        /* MOBILE */
+
+        @media (max-width: 850px) {
+
+            .memory-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+            .memory {
+
+                max-width: 600px;
+
+                width: 100%;
+
+                margin: auto;
+            }
+
+            .memory img {
+
+                height: 390px;
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            .page {
+
+                width: 90%;
+
+                padding-top: 45px;
+            }
+
+            h1 {
+
+                font-size: 40px;
+            }
+
+            .intro {
+
+                font-size: 15px;
+            }
+
+            .memory img {
+
+                height: 320px;
+            }
+
+            .continue {
+
+                width: 100%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<main class="page">
+
+
+    <div class="label">
+
+        STEP 02 • OUR LITTLE WORLD
+
+    </div>
+
+
+    <h1>
+
+        Welcome to
+
+        <span>
+            our world.
+        </span>
+
+    </h1>
+
+
+    <p class="intro">
+
+        You made it past the first door.
+
+        <br>
+
+        So I thought I'd show you
+        a few little pieces of
+        this beautiful story. ❤️
+
+    </p>
+
+
+    <section class="memory-grid">
+
+
+        <!-- MEMORY 01 -->
+
+        <article class="memory">
+
+            <div class="memory-image">
+
+                <img
+                    src="{{ url_for('static', filename='images/love1.jpg') }}"
+                    alt="Memory 1"
+                >
+
+            </div>
+
+
+            <div class="memory-content">
+
+                <small>
+                    MEMORY 01
+                </small>
+
+                <h2>
+                    The Beginning 🌸
+                </h2>
+
+                <p>
+
+                    Every beautiful story
+                    has a beginning.
+
+                    And somehow, ours became
+                    my favourite one.
+
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <!-- MEMORY 02 -->
+
+        <article class="memory">
+
+            <div class="memory-image">
+
+                <img
+                    src="{{ url_for('static', filename='images/love2.jpg') }}"
+                    alt="Memory 2"
+                >
+
+            </div>
+
+
+            <div class="memory-content">
+
+                <small>
+                    MEMORY 02
+                </small>
+
+                <h2>
+                    My Favourite Smile 🌙
+                </h2>
+
+                <p>
+
+                    There are a million
+                    beautiful things in this
+                    world...
+
+                    but your smile
+                    still wins.
+
+                </p>
+
+            </div>
+
+        </article>
+
+
+        <!-- MEMORY 03 -->
+
+        <article class="memory">
+
+            <div class="memory-image">
+
+                <img
+                    src="{{ url_for('static', filename='images/love3.jpg') }}"
+                    alt="Memory 3"
+                >
+
+            </div>
+
+
+            <div class="memory-content">
+
+                <small>
+                    MEMORY 03
+                </small>
+
+                <h2>
+                    My Favourite Person ❤️
+                </h2>
+
+                <p>
+
+                    Out of everyone I could
+                    have met...
+
+                    somehow I got you.
+
+                </p>
+
+            </div>
+
+        </article>
+
+
+    </section>
+
+
+    <!-- MESSAGE -->
+
+    <div class="memory-note">
+
+        Some memories are photographs.
+
+        Some are feelings.
+
+        And some are simply
+
+        <strong>
+            you. ❤️
+        </strong>
+
+    </div>
+
+
+    <!-- IMPORTANT: GO TO GAME -->
+
+    <a
+        href="/game"
+        class="continue"
+    >
+
+        Continue the surprise
+
+        <span>
+            →
+        </span>
+
+    </a>
+
+
+</main>
+
+
+</body>
+
+</html>
